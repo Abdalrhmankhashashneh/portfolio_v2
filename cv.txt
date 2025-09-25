@@ -1,0 +1,152 @@
+Abdalrhman
+Khashahsneh
+
+Full Stack Web Devoloper & Graphic desginer
+
+linkedin.com/in/abd-alrhman-khashashneh-018778207/
+abdalrhmankhashashneh@gmail.com
++ (962) 781959937 || + (962) 797293112
+https://abdalrhmankhashashneh.github.io/Portfolio/
+
+Summary
+full stack developer with a passion for learning new technologies and working with teams to create
+user-friendly web applications. Over two years of experience in web development, including frontend and back-end technologies. Eager to develop skills in a fast-paced environment and contribute
+to the success of a company.
+
+Work Experience
+Fullstack Web Devoloper
+Beyond Tech
+May 2023 - Present
+Tech Stack: PHP, Laravel, CakePHP, React, jQuery, Next.js, REST API
+Shopsze (Main company product):
+Developed a comprehensive e-commerce platform similar to Shopify.
+Implemented user-friendly interfaces using React, Next.js, and jQuery.
+Developed robust backend functionalities with PHP and Laravel to support diverse business needs.
+Integrated payment gateways and third-party services for seamless transactions.
+Achievements:
+Successfully launched Shopsze, enabling multiple businesses to set up online stores with ease.
+Enhanced the Ensure IT System's efficiency, significantly reducing the time required for certificate
+issuance.
+Improved user experience and system functionality by integrating modern front-end technologies like
+React, Next.js, and jQuery.
+Successfully deployed and managed multiple applications on Linux servers, ensuring stability and
+performance.
+Key Responsibilities:
+Designed and developed full-stack solutions, ensuring high performance and responsiveness.
+Worked on front-end technologies (React, Next.js, jQuery) and back-end technologies (PHP, Laravel,
+CakePHP).
+Integrated various third-party APIs and payment gateways to enhance application functionality.
+Deployed applications and managed servers on Linux environments.
+Collaborated with cross-functional teams to gather requirements, develop solutions, and ensure project
+success.
+Conducted code reviews, optimized application performance, and maintained documentation for ongoing
+projects.
+Skills Gained:
+Advanced proficiency in PHP frameworks (Laravel, CakePHP).
+Expertise in RESTful API development and integration.
+Strong front-end development skills using React, Next.js, and jQuery.
+Experience with payment aggregator integration and e-commerce solutions.
+Proficiency in Linux server management and deployment.
+Effective problem-solving and project management in a collaborative environment.
+
+Fullstack Web Devoloper
+Systechzone
+Jan 2023 to aiprel
+As a Full-stack Developer at Systechzone, I had a range of responsibilities that were crucial to the
+success of the projects I worked on. These included:
+Developing and maintaining web applications: I was responsible for designing, developing, and
+maintaining web applications using a range of programming languages and frameworks. This
+required a strong understanding of web development principles and best practices.
+Collaborating with cross-functional teams: I worked closely with other developers, designers, and
+project managers to ensure that projects were delivered on time and met client requirements.
+This required strong communication and collaboration skills.
+Full-stack Developer
+Orange
+2022 to 2023
+As a PHP, React, and Laravel developer, I worked on various projects, ranging from web
+development to mobile applications. My primary responsibilities included:
+Developing and maintaining web applications using PHP, React, and Laravel frameworks
+Building APIs and integrating third-party APIs into the projects
+Creating and implementing responsive front-end designs using HTML, CSS, and JavaScript
+Designing and developing database architecture and schema
+Optimizing website performance and improving loading times
+Troubleshooting and resolving issues related to the application's functionality and usability
+Some of the key achievements during my tenure at Orange include:
+Successfully developed and launched a web application that facilitated online booking and
+payment processing for a major travel agency
+Integrated a payment gateway for an e-commerce website, which led to a 40% increase in
+sales within the first month
+Built a custom CRM system using Laravel, which helped streamline the client management
+process and improved communication within the company
+Skills Used:
+Expertise in PHP, React, and Laravel frameworks
+Proficiency in front-end web development technologies like HTML, CSS, and JavaScript
+Knowledge of database management and optimization
+Familiarity with version control tools like Git
+Experience working in an Agile development environment
+Ability to work independently and as part of a team
+Overall, my experience as a PHP, React, and Laravel developer has been both challenging
+and rewarding. I have gained valuable insights into the software development process and
+have honed my skills in various technologies, which has helped me grow as a developer.
+Web Developer - Freelance
+2021 - 2022
+Develop custom, responsive websites using HTML, CSS, and JavaScript, ensuring a seamless
+user experience across all platforms.
+Implement SEO best practices, including keyword research and on-page optimization, to enhance
+website visibility and drive traffic.
+Work extensively with React to build interactive and modern web applications, leveraging its
+component-based architecture for efficient development.
+Manage client relationships, effectively communicating project progress and updates to ensure
+client satisfaction and timely project completion.
+Continuously research and implement new technologies and web development trends to improve
+user experience and website performance.
+
+Projects
+( This is some of my project you can check more on my github account )
+E-commerce Website (PHP, MYSQL)
+project that has been done using PHP, HTML , CSS , JS , Bootstrap , MySQL .
+It's a E-commerce for kitchen equipment that provide all equipment you need in your kitchen
+Github Link :
+https://github.com/Abdalrhmankhashashneh/PHP_Ecommerce_Project.git
+Restaurant provide three services VIP
+project in React that was a site for a restaurant provide three services VIP , Families and General
+this project was done with ReactJS and Laravel for Rest API , HTML , CSS , PHP , Bootstrap , JS
+Github Link :
+https://github.com/Abdalrhmankhashashneh/React-Project.git
+Cinema-Web system
+project in React that was a site for a Cinema provide there services and movies
+this project was done with ReactJS and Redux ,Laravel for Rest API and manage the site , HTML ,
+CSS , PHP , Bootstrap , JS
+Github Link :
+https://github.com/Abdalrhmankhashashneh/Boleto_Project.git
+Management-Application
+project in Laravel that was a management-Application
+this project was done with,
+Laravel , HTML , CSS , PHP , Bootstrap , JS
+Github Link :
+https://github.com/Abdalrhmankhashashneh/Management_Application.git
+
+Education
+7 Months Full-stack Bootcamp
+Coding Academy By Orange - Irbid
+Intensive course in Web development in collaboration with Simplon.co and
+Princess Sumaya University for Technology (PSUT)
+Bachelor : Computer Science
+Irbid National University - Irbid , Naima
+I have been graduated with a very good degree (82.5).
+
+Volunteer Work and Affiliations
+Teacher
+Institution: Lily River Children's Foundation
+2021 to Present
+Every month, I volunteer to teach coding
+Member
+Institution: Coding Masters Club, Roseton Chapter
+2020 to Present
+We team up with local organizations to teach high school students
+what coding is, why it's fun, and how it can be a career path.
+
+I hope that your company will have the next
+impact in my career
+
+

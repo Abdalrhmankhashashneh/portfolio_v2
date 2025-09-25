@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "name": "Abdalrhman Khashahsneh",
+    "role": "Full Stack Web Developer & Graphic Designer",
+    "location": "Jordan",
+    "yearsOfExperience": 4,
+    "languages": ["Arabic", "English"]
+  },
+  "hero": {
+    "headline": "Designing reliable commerce & digital experiences from idea to launch.",
+    "subheadline": "Full-stack developer blending Laravel, React, and design thinking to ship polished e-commerce, SaaS, and business platforms that delight users and scale with ease.",
+    "cta": {
+      "primary": {
+        "label": "Let's build together",
+        "href": "mailto:abdalrhmankhashashneh@gmail.com"
+      },
+      "secondary": {
+        "label": "View GitHub",
+        "href": "https://github.com/Abdalrhmankhashashneh"
+      }
+    },
+    "stats": [
+      {
+        "label": "Production launches",
+        "value": 12
+      },
+      {
+        "label": "Tech stack",
+        "value": "Laravel · React · Next.js"
+      },
+      {
+        "label": "Team collaborations",
+        "value": 8
+      }
+    ]
+  },
+  "summary": "Full-stack developer with a design background and a strong focus on crafting maintainable, user-centric products. Experienced in end-to-end delivery from requirements gathering and API design to responsive interfaces, deployment, and ongoing optimization across Linux servers.",
+  "contact": {
+    "email": "abdalrhmankhashashneh@gmail.com",
+    "phone": "+962 78 195 9937",
+    "alternatePhone": "+962 79 729 3112",
+    "linkedin": "https://linkedin.com/in/abd-alrhman-khashashneh-018778207",
+    "portfolio": "https://abdalrhmankhashashneh.github.io/Portfolio/",
+    "github": "https://github.com/Abdalrhmankhashashneh"
+  },
+  "experience": [
+    {
+      "title": "Fullstack Web Developer",
+      "company": "Beyond Tech",
+      "start": "2023-05",
+      "end": "present",
+      "location": "Remote / Jordan",
+      "highlights": [
+        "Led the build of Shopsze, a Shopify-style e-commerce platform with configurable storefronts and payment integrations.",
+        "Delivered modern customer experiences using React, Next.js, and jQuery layered on top of reliable Laravel APIs.",
+        "Reduced certificate issuance time for Ensure IT by re-architecting workflows and automation pipelines.",
+        "Handled Linux server deployment, monitoring, and performance tuning for multiple applications."
+      ],
+      "tech": ["Laravel", "CakePHP", "React", "Next.js", "REST APIs", "MySQL", "Linux"]
+    },
+    {
+      "title": "Fullstack Web Developer",
+      "company": "Systechzone",
+      "start": "2023-01",
+      "end": "2023-04",
+      "location": "Jordan",
+      "highlights": [
+        "Owned end-to-end delivery of bespoke web applications using modern PHP and JavaScript stacks.",
+        "Collaborated closely with designers and product managers to iterate quickly on client feedback.",
+        "Introduced process improvements that improved delivery timelines and code maintainability."
+      ],
+      "tech": ["Laravel", "React", "MySQL", "Tailwind CSS"]
+    },
+    {
+      "title": "Full-stack Developer",
+      "company": "Orange",
+      "start": "2022-01",
+      "end": "2023-01",
+      "location": "Jordan",
+      "highlights": [
+        "Built and maintained web and mobile-ready applications with PHP, React, and Laravel APIs.",
+        "Integrated third-party services, including a payment gateway that boosted sales by 40% in the first month.",
+        "Designed a custom CRM in Laravel that improved internal collaboration and client management."
+      ],
+      "tech": ["Laravel", "React", "PHP", "REST APIs", "Bootstrap"]
+    },
+    {
+      "title": "Web Developer (Freelance)",
+      "company": "Self-employed",
+      "start": "2021-01",
+      "end": "2022-12",
+      "location": "Jordan",
+      "highlights": [
+        "Delivered responsive marketing websites and single-page applications tailored to client objectives.",
+        "Implemented SEO best practices and performance optimizations to improve discoverability.",
+        "Maintained transparent communication with clients, ensuring milestones and deliverables were met."
+      ],
+      "tech": ["React", "Laravel", "Bootstrap", "SEO", "UI Design"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Shopsze E-commerce Platform",
+      "description": "Configurable e-commerce SaaS enabling merchants to launch storefronts with integrated payments and fulfillment.",
+      "tech": ["Next.js", "React", "Laravel", "MySQL", "REST APIs"],
+      "links": []
+    },
+    {
+      "name": "Restaurant VIP Platform",
+      "description": "Omnichannel restaurant experience with VIP, family, and general service flows supported by a Laravel REST API.",
+      "tech": ["React", "Laravel", "Redux", "Bootstrap"],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/Abdalrhmankhashashneh/React-Project"
+        }
+      ]
+    },
+    {
+      "name": "Cinema Web System",
+      "description": "Cinema ticketing and scheduling platform featuring movie discovery, reservations, and admin management dashboards.",
+      "tech": ["React", "Redux", "Laravel", "MySQL"],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/Abdalrhmankhashashneh/Boleto_Project"
+        }
+      ]
+    },
+    {
+      "name": "Kitchen Equipment E-commerce",
+      "description": "Full-stack commerce solution with inventory management, cart, and checkout flows tailored for kitchen equipment retailers.",
+      "tech": ["PHP", "MySQL", "Bootstrap", "jQuery"],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/Abdalrhmankhashashneh/PHP_Ecommerce_Project"
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "Frontend": ["React", "Next.js", "Tailwind CSS", "Redux", "jQuery"],
+    "Backend": ["Laravel", "CakePHP", "PHP", "REST APIs"],
+    "Databases": ["MySQL", "PostgreSQL"],
+    "DevOps": ["Linux Servers", "Nginx", "Deployment Automation"],
+    "Design": ["Figma", "Adobe XD", "Branding", "UI Review"]
+  },
+  "education": [
+    {
+      "title": "Bachelor of Computer Science",
+      "institution": "Irbid National University",
+      "location": "Irbid, Jordan",
+      "start": "2017",
+      "end": "2021",
+      "details": "Graduated with a very good degree (82.5%)."
+    },
+    {
+      "title": "Full-stack Web Development Bootcamp",
+      "institution": "Coding Academy by Orange",
+      "location": "Irbid, Jordan",
+      "start": "2021",
+      "end": "2021",
+      "details": "7-month intensive program delivered with Simplon.co and PSUT covering modern web development."
+    }
+  ],
+  "volunteer": [
+    {
+      "role": "Coding Instructor",
+      "organization": "Lily River Children's Foundation",
+      "start": "2021",
+      "end": "present",
+      "description": "Teach children the fundamentals of programming and problem solving every month."
+    },
+    {
+      "role": "Member",
+      "organization": "Coding Masters Club, Roseton Chapter",
+      "start": "2020",
+      "end": "present",
+      "description": "Partner with local organizations to introduce high school students to coding as a creative career path."
+    }
+  ]
+}

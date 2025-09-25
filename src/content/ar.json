@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "name": "عبدالرحمن خشاشنة",
+    "role": "مطوّر ويب متكامل ومصمم جرافيك",
+    "location": "الأردن",
+    "yearsOfExperience": 4,
+    "languages": ["العربية", "الإنجليزية"]
+  },
+  "hero": {
+    "headline": "أصمم منصات تجارة وتجارب رقمية موثوقة من الفكرة إلى الإطلاق.",
+    "subheadline": "مطوّر متكامل يجمع بين Laravel وReact والتفكير التصميمي لبناء منتجات تجارة إلكترونية وتطبيقات أعمال تجمع بين الجاذبية والفاعلية.",
+    "cta": {
+      "primary": {
+        "label": "لنتعاون",
+        "href": "mailto:abdalrhmankhashashneh@gmail.com"
+      },
+      "secondary": {
+        "label": "زيارة GitHub",
+        "href": "https://github.com/Abdalrhmankhashashneh"
+      }
+    },
+    "stats": [
+      {
+        "label": "إطلاقات إنتاجية",
+        "value": 12
+      },
+      {
+        "label": "التقنيات الأساسية",
+        "value": "Laravel · React · Next.js"
+      },
+      {
+        "label": "فرق عمل متعاونة",
+        "value": 8
+      }
+    ]
+  },
+  "summary": "مطوّر متكامل بخلفية تصميمية يركز على بناء منتجات قابلة للصيانة تتمحور حول المستخدم. أمتلك خبرة في جمع المتطلبات وتصميم واجهات برمجية وتطوير واجهات متجاوبة ونشر التطبيقات على خوادم لينكس ومراقبتها.",
+  "contact": {
+    "email": "abdalrhmankhashashneh@gmail.com",
+    "phone": "+962 78 195 9937",
+    "alternatePhone": "+962 79 729 3112",
+    "linkedin": "https://linkedin.com/in/abd-alrhman-khashashneh-018778207",
+    "portfolio": "https://abdalrhmankhashashneh.github.io/Portfolio/",
+    "github": "https://github.com/Abdalrhmankhashashneh"
+  },
+  "experience": [
+    {
+      "title": "مطوّر ويب متكامل",
+      "company": "Beyond Tech",
+      "start": "2023-05",
+      "end": "present",
+      "location": "عن بعد / الأردن",
+      "highlights": [
+        "قيادة تطوير منصة Shopsze الشبيهة بـ Shopify مع تخصيص للمتاجر ودمج بوابات الدفع.",
+        "تقديم تجارب حديثة للعملاء باستخدام React وNext.js فوق واجهات Laravel البرمجية.",
+        "تقليل زمن إصدار الشهادات في نظام Ensure IT عبر إعادة تصميم مسارات العمل والأتمتة.",
+        "إدارة النشر والمراقبة وتحسين الأداء لتطبيقات متعددة على خوادم لينكس."
+      ],
+      "tech": ["Laravel", "CakePHP", "React", "Next.js", "واجهات REST", "MySQL", "Linux"]
+    },
+    {
+      "title": "مطوّر ويب متكامل",
+      "company": "Systechzone",
+      "start": "2023-01",
+      "end": "2023-04",
+      "location": "الأردن",
+      "highlights": [
+        "توليت تطوير تطبيقات ويب مخصصة بالكامل باستخدام تقنيات PHP وJavaScript الحديثة.",
+        "التعاون الوثيق مع المصممين ومديري المنتجات للاستجابة السريعة لملاحظات العملاء.",
+        "إدخال تحسينات على العمليات ساعدت في تسريع التسليم وتحسين صيانة الكود."
+      ],
+      "tech": ["Laravel", "React", "MySQL", "Tailwind CSS"]
+    },
+    {
+      "title": "مطوّر متكامل",
+      "company": "Orange",
+      "start": "2022-01",
+      "end": "2023-01",
+      "location": "الأردن",
+      "highlights": [
+        "بناء وصيانة تطبيقات ويب وتطبيقات متوافقة مع الأجهزة المحمولة باستخدام PHP وReact وLaravel.",
+        "دمج خدمات خارجية من ضمنها بوابة دفع رفعت المبيعات بنسبة 40% في الشهر الأول.",
+        "تصميم نظام CRM مخصص في Laravel حسّن التعاون الداخلي وإدارة العملاء."
+      ],
+      "tech": ["Laravel", "React", "PHP", "واجهات REST", "Bootstrap"]
+    },
+    {
+      "title": "مطوّر مواقع (عمل حر)",
+      "company": "عمل حر",
+      "start": "2021-01",
+      "end": "2022-12",
+      "location": "الأردن",
+      "highlights": [
+        "تسليم مواقع تسويقية وتطبيقات صفحة واحدة متجاوبة تلبي أهداف العملاء.",
+        "تطبيق أفضل ممارسات تحسين محركات البحث وتحسين الأداء لرفع الظهور.",
+        "الحفاظ على تواصل شفاف مع العملاء لضمان الالتزام بالمواعيد والمخرجات."
+      ],
+      "tech": ["React", "Laravel", "Bootstrap", "SEO", "تصميم الواجهات"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "منصة Shopsze للتجارة الإلكترونية",
+      "description": "منصة SaaS مرنة تسمح للتجار بإطلاق متاجر إلكترونية مع تكامل الدفع وإدارة الطلبات.",
+      "tech": ["Next.js", "React", "Laravel", "MySQL", "واجهات REST"],
+      "links": []
+    },
+    {
+      "name": "منصة المطعم VIP",
+      "description": "تجربة متعددة القنوات للمطاعم مع مسارات VIP والعائلة والعامة مدعومة بواجهة Laravel برمجية.",
+      "tech": ["React", "Laravel", "Redux", "Bootstrap"],
+      "links": [
+        {
+          "label": "المصدر",
+          "href": "https://github.com/Abdalrhmankhashashneh/React-Project"
+        }
+      ]
+    },
+    {
+      "name": "نظام سينما ويب",
+      "description": "منصة لحجز التذاكر وجدولة العروض مع اكتشاف الأفلام ولوحات إدارة للمسؤولين.",
+      "tech": ["React", "Redux", "Laravel", "MySQL"],
+      "links": [
+        {
+          "label": "المصدر",
+          "href": "https://github.com/Abdalrhmankhashashneh/Boleto_Project"
+        }
+      ]
+    },
+    {
+      "name": "متجر معدات المطبخ",
+      "description": "حل تجاري متكامل مع إدارة مخزون وسلّة ومراحل دفع مخصصة لتجار معدات المطابخ.",
+      "tech": ["PHP", "MySQL", "Bootstrap", "jQuery"],
+      "links": [
+        {
+          "label": "المصدر",
+          "href": "https://github.com/Abdalrhmankhashashneh/PHP_Ecommerce_Project"
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "الواجهة الأمامية": ["React", "Next.js", "Tailwind CSS", "Redux", "jQuery"],
+    "الواجهة الخلفية": ["Laravel", "CakePHP", "PHP", "واجهات REST"],
+    "قواعد البيانات": ["MySQL", "PostgreSQL"],
+    "التشغيل والأتمتة": ["خوادم لينكس", "Nginx", "أتمتة النشر"],
+    "التصميم": ["Figma", "Adobe XD", "الهوية البصرية", "مراجعة الواجهات"]
+  },
+  "education": [
+    {
+      "title": "بكالوريوس علوم الحاسوب",
+      "institution": "جامعة إربد الأهلية",
+      "location": "إربد، الأردن",
+      "start": "2017",
+      "end": "2021",
+      "details": "تخرجت بتقدير جيد جدًا (82.5%)."
+    },
+    {
+      "title": "معسكر تطوير ويب متكامل",
+      "institution": "أكاديمية البرمجة من أورانج",
+      "location": "إربد، الأردن",
+      "start": "2021",
+      "end": "2021",
+      "details": "برنامج مكثف لمدة 7 أشهر بالتعاون مع Simplon.co وجامعة الأميرة سمية للتكنولوجيا."
+    }
+  ],
+  "volunteer": [
+    {
+      "role": "مدرّس برمجة",
+      "organization": "مؤسسة Lily River لأطفال",
+      "start": "2021",
+      "end": "present",
+      "description": "تقديم حصص شهرية لتعليم الأطفال أساسيات البرمجة وحل المشكلات."
+    },
+    {
+      "role": "عضو",
+      "organization": "نادي Coding Masters - فرع Roseton",
+      "start": "2020",
+      "end": "present",
+      "description": "التعاون مع الهيئات المحلية لتعريف طلاب الثانوي على البرمجة كمسار مهني إبداعي."
+    }
+  ]
+}
