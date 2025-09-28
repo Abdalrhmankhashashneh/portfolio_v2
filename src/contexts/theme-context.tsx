@@ -9,7 +9,7 @@ import {
   type SetStateAction,
 } from "react";
 
-export type Theme = "light" | "dark";
+export type Theme = "light" | "dark" | "colorful";
 
 interface ThemeContextValue {
   theme: Theme;
@@ -25,7 +25,7 @@ function getInitialTheme(): Theme {
   }
 
   const stored = window.localStorage.getItem("portfolio:theme");
-  if (stored === "light" || stored === "dark") {
+  if (stored === "light" || stored === "dark" || stored === "colorful") {
     return stored;
   }
 
@@ -39,14 +39,32 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
+    root.classList.remove("dark", "colorful");
+    if (theme === "dark") {
+      root.classList.add("dark");
+      root.style.colorScheme = "dark";
+    } else if (theme === "colorful") {
+      root.classList.add("colorful");
+      root.style.colorScheme = "light";
+    } else {
+      root.style.colorScheme = "light";
+    }
     window.localStorage.setItem("portfolio:theme", theme);
   }, [theme]);
 
   const value = useMemo<ThemeContextValue>(() => ({
     theme,
     setTheme,
-    toggleTheme: () => setTheme((prev) => (prev === "light" ? "dark" : "light")),
+    toggleTheme: () => setTheme((prev) => {
+      switch (prev) {
+        case "light":
+          return "dark";
+        case "dark":
+          return "colorful";
+        default:
+          return "light";
+      }
+    }),
   }), [theme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

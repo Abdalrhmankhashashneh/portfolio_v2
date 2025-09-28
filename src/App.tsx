@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownToLine,
+  ArrowRight,
+  Briefcase,
   Code2,
   ExternalLink,
   Github,
@@ -12,7 +14,11 @@ import {
   Palette,
   Phone,
   Rocket,
+  Settings,
   Sparkles,
+  Star,
+  Trophy,
+  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -37,6 +43,7 @@ import { labels } from "@/data/translations";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLocale } from "@/contexts/locale-context";
+import { useTheme, type Theme } from "@/contexts/theme-context";
 import { useScrollMagic } from "@/hooks/use-scrollmagic";
 
 function initials(name: string) {
@@ -195,7 +202,17 @@ function usePhoneCopyFeedback(text: string) {
   return { copied, handleCopy };
 }
 
-function FloatingHeroIcons() {
+const TECHNOLOGY_COLORS = [
+  "#61DAFB", // React
+  "#FF2D20", // Laravel
+  "#38BDF8", // Tailwind
+  "#F7DF1E", // JavaScript
+  "#9333EA", // Framer / design accent
+  "#0EA5E9", // Azure-ish
+  "#06B6D4", // Next-gen cyan
+];
+
+function FloatingHeroIcons({ tone }: { tone: Theme }) {
   const items = [
     { Icon: Sparkles, className: "-left-6 top-12" },
     { Icon: Rocket, className: "right-10 top-0" },
@@ -217,6 +234,16 @@ function FloatingHeroIcons() {
             "absolute flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-background/90 shadow-2xl shadow-primary/10 backdrop-blur",
             className
           )}
+          style={
+            tone === "colorful"
+              ? {
+                  borderColor: TECHNOLOGY_COLORS[index % TECHNOLOGY_COLORS.length] + "40",
+                  background:
+                    "linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 100%)",
+                  boxShadow: `0 18px 38px ${TECHNOLOGY_COLORS[index % TECHNOLOGY_COLORS.length]}30`,
+                }
+              : undefined
+          }
           animate={{
             y: [0, -12, 0, 12, 0],
             rotate: [0, 6, -4, 0],
@@ -227,10 +254,577 @@ function FloatingHeroIcons() {
             ease: "easeInOut",
           }}
         >
-          <Icon className="h-6 w-6 text-primary" />
+          <Icon
+            className="h-6 w-6"
+            style={{
+              color:
+                tone === "colorful"
+                  ? TECHNOLOGY_COLORS[index % TECHNOLOGY_COLORS.length]
+                  : "var(--color-primary)",
+            }}
+          />
         </motion.span>
       ))}
     </div>
+  );
+}
+
+function BinaryRain({ active, tone }: { active: boolean; tone: Theme }) {
+  const streams = useMemo(
+    () =>
+      Array.from({ length: 18 }, (_, index) => ({
+        left: `${(index / 18) * 100}%`,
+        delay: index * 0.32,
+        duration: 7 + (index % 5),
+        color: TECHNOLOGY_COLORS[index % TECHNOLOGY_COLORS.length],
+        opacity: 0.25 + ((index % 4) * 0.15),
+      })),
+    []
+  );
+
+  if (!active) return null;
+
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+      {streams.map((stream) => (
+        <motion.span
+          key={stream.left}
+          className="binary-stream absolute font-mono text-[0.65rem] uppercase"
+          style={{
+            left: stream.left,
+            color: tone === "colorful" ? stream.color : "var(--color-primary)",
+            opacity: Math.min(stream.opacity, 0.85),
+          }}
+          initial={{ y: "-120%" }}
+          animate={{ y: "120%" }}
+          transition={{
+            duration: stream.duration,
+            repeat: Infinity,
+            ease: "linear",
+            delay: stream.delay,
+          }}
+        >
+          010110100101
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
+function CareerJourney({ locale, theme }: { locale: "en" | "ar"; theme: Theme }) {
+  const [activeStage, setActiveStage] = useState<number>(-1);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  
+  const journeyStages = [
+    {
+      id: "aspiring",
+      icon: Settings,
+      title: locale === "ar" ? "مطور طموح" : "Aspiring Developer",
+      subtitle: locale === "ar" ? "متحمس للتعلم والمساهمة" : "Eager to learn and contribute",
+      description: locale === "ar" ? "بداية الرحلة في عالم البرمجة مع شغف كبير للتعلم" : "The beginning of my coding journey with a passion for learning",
+      color: "#64748b",
+      year: "2017-2021",
+      skills: ["HTML", "CSS", "JavaScript", "Problem Solving"],
+    },
+    {
+      id: "early",
+      icon: Code2,
+      title: locale === "ar" ? "خبرة مبكرة" : "Early Experience",
+      subtitle: locale === "ar" ? "العمل الحر والأدوار الأولية" : "Freelance and initial roles",
+      description: locale === "ar" ? "أولى الخطوات في العمل الفعلي وبناء المشاريع" : "First steps in real work and building projects",
+      color: "#10b981",
+      year: "2021-2022",
+      skills: ["React", "PHP", "MySQL", "Client Work"],
+    },
+    {
+      id: "fullstack",
+      icon: Layers,
+      title: locale === "ar" ? "أدوار كاملة المكدس" : "Full-Stack Roles",
+      subtitle: locale === "ar" ? "تطوير تطبيقات الويب" : "Developing web applications",
+      description: locale === "ar" ? "إتقان تطوير التطبيقات من الواجهة إلى قاعدة البيانات" : "Mastering full-stack development from frontend to database",
+      color: "#f59e0b",
+      year: "2022-2023",
+      skills: ["Laravel", "React", "APIs", "Team Work"],
+    },
+    {
+      id: "beyond",
+      icon: Rocket,
+      title: locale === "ar" ? "Beyond Tech" : "Beyond Tech",
+      subtitle: locale === "ar" ? "منصة التجارة الإلكترونية" : "E-commerce platform development",
+      description: locale === "ar" ? "قيادة تطوير منصات تجارية متقدمة وحلول مبتكرة" : "Leading advanced e-commerce platforms and innovative solutions",
+      color: "#8b5cf6",
+      year: "2023-Present",
+      skills: ["Next.js", "E-commerce", "Leadership", "Innovation"],
+    },
+    {
+      id: "skilled",
+      icon: Trophy,
+      title: locale === "ar" ? "محترف ماهر" : "Skilled Professional",
+      subtitle: locale === "ar" ? "جاهز للتأثير المهني" : "Ready for career impact",
+      description: locale === "ar" ? "مستعد لتحديات أكبر وإحداث تأثير إيجابي" : "Ready for bigger challenges and making positive impact",
+      color: "#f97316",
+      year: "Future",
+      skills: ["Architecture", "Mentoring", "Strategy", "Impact"],
+    },
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const progress = scrollY / (documentHeight - windowHeight);
+      setScrollProgress(Math.min(Math.max(progress, 0), 1));
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <section className="py-20 relative overflow-hidden">
+      {/* Floating Particles */}
+      {theme === "colorful" && (
+        <div className="absolute inset-0 pointer-events-none">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-2 h-2 rounded-full"
+              style={{
+                background: `linear-gradient(45deg, ${journeyStages[i % journeyStages.length]?.color}40, ${journeyStages[(i + 1) % journeyStages.length]?.color}60)`,
+                left: `${10 + (i * 8) % 80}%`,
+                top: `${20 + (i * 13) % 60}%`,
+              }}
+              animate={{
+                y: [-20, 20, -20],
+                opacity: [0.3, 0.8, 0.3],
+                scale: [0.8, 1.2, 0.8],
+              }}
+              transition={{
+                duration: 4 + i * 0.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+      <motion.div
+        {...sectionMotion}
+        className="mb-16 text-center relative z-10"
+        data-scrollmagic="text"
+      >
+        <motion.div
+          className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
+          whileInView={{ scale: [0.9, 1.05, 1], opacity: [0, 1, 1] }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="text-sm font-medium text-primary">
+            {locale === "ar" ? "المسيرة المهنية" : "Career Timeline"}
+          </span>
+        </motion.div>
+        <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
+          {locale === "ar" ? "رحلة مسيرتي المهنية" : "Abdalrahman's Career Journey"}
+        </h2>
+        <p className="text-muted-foreground max-w-3xl mx-auto text-lg leading-relaxed">
+          {locale === "ar"
+            ? "من مطور طموح إلى محترف ماهر - رحلة مليئة بالتعلم والنمو والإنجازات المتواصلة"
+            : "From aspiring developer to skilled professional - a journey filled with continuous learning, growth, and achievements"}
+        </p>
+      </motion.div>
+
+      <div className="relative max-w-6xl mx-auto">
+        {/* Animated Progress Line */}
+        <div className="absolute left-1/2 top-0 bottom-0 w-1 transform -translate-x-1/2 hidden lg:block z-10">
+          <div className="w-full h-full bg-gradient-to-b from-muted via-muted-foreground/20 to-muted rounded-full" />
+          <motion.div
+            className="absolute top-0 left-0 w-full bg-gradient-to-b from-primary via-primary/80 to-primary rounded-full origin-top"
+            style={{
+              scaleY: scrollProgress * 2.5,
+              background: theme === "colorful" 
+                ? `linear-gradient(to bottom, ${journeyStages[0]?.color}, ${journeyStages[2]?.color}, ${journeyStages[4]?.color})`
+                : undefined
+            }}
+            transition={{ type: "spring", stiffness: 400, damping: 40 }}
+          />
+        </div>
+
+        <div className="space-y-24">
+          {journeyStages.map((stage, index) => (
+            <motion.div
+              key={stage.id}
+              className="relative flex items-center justify-center min-h-[200px]"
+              onViewportEnter={() => setActiveStage(index)}
+              onViewportLeave={() => setActiveStage(-1)}
+              initial={{ opacity: 0 }}
+              whileInView={{
+                opacity: 1,
+                transition: {
+                  duration: 0.8,
+                  ease: [0.21, 0.84, 0.52, 0.99],
+                },
+              }}
+              viewport={{ amount: 0.3, once: false }}
+            >
+              {/* Enhanced Stage Card */}
+              <motion.div
+                className={cn(
+                  "absolute max-w-sm w-full group",
+                  index % 2 === 0 
+                    ? "right-1/2 pr-16 text-right" 
+                    : "left-1/2 pl-16 text-left",
+                  "lg:block hidden"
+                )}
+                initial={{ 
+                  opacity: 0, 
+                  x: 0, // Start from center
+                  scale: 0.3,
+                  rotateY: 0
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  rotateY: index % 2 === 0 ? -3 : 3,
+                  transition: {
+                    duration: 1.2,
+                    delay: 0.3,
+                    type: "spring",
+                    stiffness: 80,
+                    damping: 12
+                  },
+                }}
+                whileHover={{
+                  scale: 1.05,
+                  rotateY: index % 2 === 0 ? -6 : 6,
+                  transition: { duration: 0.4, type: "spring", stiffness: 300 }
+                }}
+                viewport={{ once: false, amount: 0.3 }}
+              >
+                <Card
+                  className="border-border/40 bg-card/90 backdrop-blur-xl shadow-2xl transition-all duration-700 group-hover:shadow-3xl overflow-hidden relative"
+                  style={{
+                    borderColor: theme === "colorful" ? stage.color + "60" : undefined,
+                    boxShadow: theme === "colorful"
+                      ? `0 25px 50px ${stage.color}25, 0 0 0 1px ${stage.color}20`
+                      : undefined,
+                  }}
+                >
+                  {/* Card Glow Effect */}
+                  {theme === "colorful" && (
+                    <div 
+                      className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-500"
+                      style={{
+                        background: `radial-gradient(circle at 50% 0%, ${stage.color}40 0%, transparent 50%)`
+                      }}
+                    />
+                  )}
+                  
+                  <CardHeader className="pb-4 relative z-10">
+                    <div className={cn(
+                      "flex items-center gap-4 mb-4",
+                      index % 2 === 0 ? "justify-center lg:justify-end" : "justify-center lg:justify-start"
+                    )}>
+                      <motion.div
+                        className="relative p-3 rounded-2xl bg-primary/10 group-hover:scale-110 transition-transform duration-300"
+                        style={{
+                          backgroundColor: theme === "colorful" ? stage.color + "20" : undefined,
+                        }}
+                        whileHover={{ rotate: 360 }}
+                        transition={{ duration: 0.6 }}
+                      >
+                        <stage.icon
+                          className="h-6 w-6 relative z-10"
+                          style={{
+                            color: theme === "colorful" ? stage.color : "var(--color-primary)",
+                          }}
+                        />
+                        {/* Icon Pulse Effect */}
+                        <motion.div
+                          className="absolute inset-0 rounded-2xl"
+                          style={{
+                            backgroundColor: theme === "colorful" ? stage.color : "var(--color-primary)",
+                          }}
+                          animate={{
+                            scale: [1, 1.2, 1],
+                            opacity: [0.3, 0, 0.3],
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeOut",
+                          }}
+                        />
+                      </motion.div>
+                      <Badge
+                        variant="outline"
+                        className="px-3 py-1 text-sm font-medium"
+                        style={{
+                          borderColor: theme === "colorful" ? stage.color : undefined,
+                          color: theme === "colorful" ? stage.color : undefined,
+                          background: theme === "colorful" ? stage.color + "10" : undefined,
+                        }}
+                      >
+                        {stage.year}
+                      </Badge>
+                    </div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{
+                        opacity: 1,
+                        y: 0,
+                        transition: { delay: 0.6, duration: 0.6 }
+                      }}
+                      viewport={{ once: false, amount: 0.3 }}
+                    >
+                      <CardTitle className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors duration-300">
+                        {stage.title}
+                      </CardTitle>
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{
+                        opacity: 1,
+                        y: 0,
+                        transition: { delay: 0.8, duration: 0.6 }
+                      }}
+                      viewport={{ once: false, amount: 0.3 }}
+                    >
+                      <CardDescription className="text-base mb-4 leading-relaxed">
+                        {stage.subtitle}
+                      </CardDescription>
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{
+                        opacity: 1,
+                        y: 0,
+                        transition: { delay: 1.0, duration: 0.6 }
+                      }}
+                      viewport={{ once: false, amount: 0.3 }}
+                    >
+                      <p className="text-sm text-muted-foreground/80 leading-relaxed mb-4">
+                        {stage.description}
+                      </p>
+                    </motion.div>
+                    
+                    {/* Skills Pills */}
+                    <motion.div 
+                      className={cn(
+                        "flex flex-wrap gap-2",
+                        index % 2 === 0 ? "justify-center lg:justify-end" : "justify-center lg:justify-start"
+                      )}
+                      initial={{ opacity: 0 }}
+                      whileInView={{
+                        opacity: 1,
+                        transition: { delay: 1.2, duration: 0.4 }
+                      }}
+                      viewport={{ once: false, amount: 0.3 }}
+                    >
+                      {stage.skills.map((skill, skillIndex) => (
+                        <motion.span
+                          key={skill}
+                          className="px-2 py-1 text-xs rounded-full bg-muted/60 text-muted-foreground"
+                          style={{
+                            backgroundColor: theme === "colorful" ? stage.color + "15" : undefined,
+                            color: theme === "colorful" ? stage.color : undefined,
+                          }}
+                          initial={{ 
+                            opacity: 0, 
+                            scale: 0,
+                            x: index % 2 === 0 ? 50 : -50 // Start from opposite direction
+                          }}
+                          whileInView={{
+                            opacity: 1,
+                            scale: 1,
+                            x: 0,
+                            transition: { 
+                              delay: 1.3 + skillIndex * 0.1,
+                              duration: 0.5,
+                              type: "spring",
+                              stiffness: 200
+                            }
+                          }}
+                          whileHover={{ scale: 1.1 }}
+                          viewport={{ once: false }}
+                        >
+                          {skill}
+                        </motion.span>
+                      ))}
+                    </motion.div>
+                  </CardHeader>
+                </Card>
+              </motion.div>
+
+              {/* Enhanced Center Milestone */}
+              <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+                <motion.div
+                  className="relative flex h-16 w-16 items-center justify-center"
+                  initial={{ 
+                    scale: 0, 
+                    rotate: -360,
+                    opacity: 0
+                  }}
+                  whileInView={{
+                    scale: 1,
+                    rotate: 0,
+                    opacity: 1,
+                    transition: {
+                      type: "spring",
+                      stiffness: 150,
+                      damping: 12,
+                      delay: 0.1
+                    }
+                  }}
+                  viewport={{ once: false, amount: 0.3 }}
+                >
+                  {/* Outer Ring Animation */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full border-4"
+                    style={{
+                      borderColor: theme === "colorful" ? stage.color : "var(--color-primary)",
+                    }}
+                    animate={{
+                      rotate: activeStage === index ? [0, 360] : 0,
+                      scale: activeStage === index ? [1, 1.1, 1] : 1,
+                    }}
+                    transition={{
+                      rotate: { duration: 3, repeat: Infinity, ease: "linear" },
+                      scale: { duration: 0.6 }
+                    }}
+                  />
+                  
+                  {/* Inner Circle */}
+                  <motion.div
+                    className="relative flex h-12 w-12 items-center justify-center rounded-full bg-card shadow-xl"
+                    style={{
+                      backgroundColor: theme === "colorful" ? stage.color + "20" : undefined,
+                      boxShadow: theme === "colorful" 
+                        ? `0 8px 32px ${stage.color}40, inset 0 1px 0 rgba(255,255,255,0.2)`
+                        : undefined
+                    }}
+                    whileHover={{
+                      scale: 1.2,
+                      boxShadow: theme === "colorful"
+                        ? `0 12px 40px ${stage.color}60`
+                        : "0 12px 40px rgba(0,0,0,0.3)"
+                    }}
+                  >
+                    <stage.icon
+                      className="h-6 w-6 relative z-10"
+                      style={{
+                        color: theme === "colorful" ? stage.color : "var(--color-primary)",
+                      }}
+                    />
+                  </motion.div>
+                  
+                  {/* Pulse Effect */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full"
+                    style={{
+                      backgroundColor: theme === "colorful" ? stage.color : "var(--color-primary)",
+                    }}
+                    animate={{
+                      scale: activeStage === index ? [1, 2, 1] : [1, 1.5, 1],
+                      opacity: [0.4, 0, 0.4],
+                    }}
+                    transition={{
+                      duration: activeStage === index ? 1.5 : 3,
+                      repeat: Infinity,
+                      ease: "easeOut",
+                    }}
+                  />
+                  
+                  {/* Connection Lines to Cards */}
+                  <motion.div
+                    className={cn(
+                      "absolute top-1/2 w-16 h-0.5 -translate-y-1/2 hidden lg:block",
+                      index % 2 === 0 ? "-left-16" : "-right-16"
+                    )}
+                    style={{
+                      backgroundColor: theme === "colorful" ? stage.color : "var(--color-primary)",
+                      opacity: 0.6,
+                      transformOrigin: index % 2 === 0 ? "right center" : "left center"
+                    }}
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    whileInView={{
+                      scaleX: 1,
+                      opacity: 0.6,
+                      transition: {
+                        delay: 0.5,
+                        duration: 0.8,
+                        ease: "easeOut"
+                      }
+                    }}
+                    viewport={{ once: false, amount: 0.3 }}
+                  />
+                  
+                  {/* Connection Line Glow */}
+                  <motion.div
+                    className={cn(
+                      "absolute top-1/2 w-16 h-1 -translate-y-1/2 blur-sm hidden lg:block",
+                      index % 2 === 0 ? "-left-16" : "-right-16"
+                    )}
+                    style={{
+                      backgroundColor: theme === "colorful" ? stage.color : "var(--color-primary)",
+                      opacity: 0.3,
+                      transformOrigin: index % 2 === 0 ? "right center" : "left center"
+                    }}
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    whileInView={{
+                      scaleX: 1,
+                      opacity: 0.3,
+                      transition: {
+                        delay: 0.6,
+                        duration: 0.8,
+                        ease: "easeOut"
+                      }
+                    }}
+                    viewport={{ once: false, amount: 0.3 }}
+                  />
+                </motion.div>
+              </div>
+
+              {/* Mobile Connector */}
+              {index < journeyStages.length - 1 && (
+                <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 lg:hidden">
+                  <motion.div
+                    className="flex flex-col items-center gap-2"
+                    initial={{ opacity: 0 }}
+                    whileInView={{
+                      opacity: 1,
+                      transition: { delay: 0.8, duration: 0.5 }
+                    }}
+                    viewport={{ once: false }}
+                  >
+                    <div className="w-0.5 h-8 bg-gradient-to-b from-primary/50 via-primary to-primary/50" />
+                    <motion.div
+                      animate={{
+                        y: [0, 8, 0],
+                        scale: [1, 1.1, 1]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      <ArrowRight
+                        className="h-6 w-6 rotate-90 text-primary"
+                        style={{
+                          color: theme === "colorful" ? journeyStages[index + 1]?.color : undefined,
+                        }}
+                      />
+                    </motion.div>
+                  </motion.div>
+                </div>
+              )}
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -303,6 +897,7 @@ function ContactCard({ profile, locale }: { profile: ProfileData; locale: "en" |
 
 export default function App() {
   const { locale, direction } = useLocale();
+  const { theme } = useTheme();
   const profile = useMemo(() => getProfile(locale), [locale]);
   const t = labels[locale];
   const { copied: footerCopied, handleCopy: handleFooterCopy } = usePhoneCopyFeedback(
@@ -325,7 +920,8 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-background/95 text-foreground">
+    <div className="relative min-h-screen bg-background/95 text-foreground">
+      <BinaryRain active={theme === "colorful"} tone={theme} />
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <div className="flex items-center gap-3">
@@ -360,7 +956,7 @@ export default function App() {
           className="relative grid gap-8 overflow-hidden md:grid-cols-[2fr,1fr]"
           data-scrollmagic="true"
         >
-          <FloatingHeroIcons />
+          <FloatingHeroIcons tone={theme} />
           <motion.div
             {...sectionMotion}
             data-scrollmagic="true"
@@ -435,6 +1031,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <CareerJourney locale={locale} theme={theme} />
 
         <section id="experience" className="scrollmagic-element space-y-8" data-scrollmagic="true">
           <div className="flex items-center justify-between">
